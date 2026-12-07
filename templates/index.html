@@ -234,6 +234,29 @@
     .nav-login:hover { color:var(--white); }
     .nav-cta { padding: 8px 18px; font-size:13px; }
 
+    /* Phone menu (Kling layout): burger left of the logo, the nav links open as a full-screen panel, Log in at its foot */
+    .nav-burger { display: none; }
+    @media (max-width: 620px) {
+      .nav-logo { margin-right: auto; }
+      .nav-burger {
+        display: flex; flex-direction: column; justify-content: center; gap: 6px;
+        width: 38px; height: 38px; margin: 0 6px 0 -9px; padding: 0 9px;
+        background: none; border: 0; cursor: pointer; color: var(--t1);
+      }
+      .nav-burger span { display: block; height: 1.5px; background: currentColor; transition: transform .25s ease; }
+      .nav.menu-open .nav-burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
+      .nav.menu-open .nav-burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+      /* the nav's backdrop-filter makes it the containing block, so the % below are the nav's own height */
+      .nav.menu-open .nav-links {
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%);
+        padding: 8px var(--pad-x, 20px) 96px; overflow-y: auto; background: var(--black);
+      }
+      .nav.menu-open .nav-links a { font-size: 24px; color: var(--t1); padding: 16px 0; border-bottom: 1px solid var(--sep); }
+      .nav.menu-open .nav-login { display: block; position: absolute; left: var(--pad-x, 20px); top: calc(100dvh - 60px); font-size: 15px; }
+      html.menu-lock { overflow: hidden; }
+    }
+
     .theme-toggle {
       width: 34px; height: 34px;
       border-radius: 8px;
@@ -1283,6 +1306,8 @@
 
   <!-- NAV -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <script>(function (b) { var n = b.parentNode; function set(o) { n.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('menu-lock', o); } b.addEventListener('click', function () { set(!n.classList.contains('menu-open')); }); n.addEventListener('click', function (e) { if (e.target.closest('.nav-links a, .nav-login')) set(false); }); addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); }); })(document.currentScript.previousElementSibling);</script>
     <a href="/" class="nav-logo" aria-label="TrackTrendy home">
       <img src="logo.png" alt="TrackTrendy logo" width="24" height="24">
       <span class="nav-wordmark">TrackTrendy</span>
