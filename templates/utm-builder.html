@@ -36,7 +36,7 @@
     .utm-link {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.6;
       color: var(--purple-pale); background: var(--black); border: 1px solid var(--sep);
-      border-radius: 8px; padding: 14px; word-break: break-all; min-height: 52px;
+      border-radius: 8px; padding: 14px; overflow-wrap: anywhere; min-height: 52px;
     }
     body.light .utm-link { color: #4c32a8; }
     .utm-link.empty { color: var(--t3); font-family: var(--font); }
@@ -63,6 +63,8 @@
 <body>
 
   <nav class="nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <script>(function (b) { var n = b.parentNode; function set(o) { n.classList.toggle('menu-open', o); b.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('menu-lock', o); } b.addEventListener('click', function () { set(!n.classList.contains('menu-open')); }); n.addEventListener('click', function (e) { if (e.target.closest('.nav-links a, .nav-login')) set(false); }); addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); }); })(document.currentScript.previousElementSibling);</script>
     <a href="/" class="nav-logo" aria-label="TrackTrendy home">
       <img src="/logo.png" alt="TrackTrendy logo" width="24" height="24">
       <span class="nav-wordmark">TrackTrendy</span>
