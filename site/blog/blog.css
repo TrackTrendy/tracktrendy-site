@@ -340,6 +340,14 @@ body.light .footer-col a:hover { color: #1E1E2F; }
   .footer-top { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 }
+/* Phone header, same as the home page: Log in and the wordmark drop out so Try free stays on one line */
+@media (max-width: 620px) {
+  .nav-login { display: none; }
+  .nav-cta { padding: 8px 14px; font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .nav-wordmark { display: none; }
+}
 
 /* NEWSLETTER (SendMerlin) */
 .nl-section { max-width: var(--max-w); margin: 0 auto 90px; padding: 0 24px; }
